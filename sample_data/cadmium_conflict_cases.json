@@ -1,0 +1,34 @@
+[
+  {
+    "case_id": "CONF-CD-01",
+    "alloy_id": "BAg-1",
+    "context": {"vacuum_brazing": true, "rohs_required": true, "aviation_spec": true, "base_metal": "stainless_steel", "joint_gap_mm": 0.06},
+    "expected_outcome": "BLOCK",
+    "expected_primary_rule": "HARD_BLOCK_ROHS_CADMIUM",
+    "min_conflict_count": 3
+  },
+  {
+    "case_id": "CONF-ZN-02",
+    "alloy_id": "BAg-7",
+    "context": {"vacuum_brazing": true, "rohs_required": true, "aviation_spec": false, "base_metal": "copper", "joint_gap_mm": 0.07},
+    "expected_outcome": "BLOCK",
+    "expected_primary_rule": "HARD_BLOCK_VACUUM_ZINC",
+    "min_conflict_count": 1
+  },
+  {
+    "case_id": "CONF-P-03",
+    "alloy_id": "BCuP-5",
+    "context": {"vacuum_brazing": false, "rohs_required": true, "aviation_spec": true, "base_metal": "stainless_steel", "joint_gap_mm": 0.08},
+    "expected_outcome": "BLOCK",
+    "expected_primary_rule": "HARD_BLOCK_PHOSPHIDE_FERROUS",
+    "min_conflict_count": 0
+  },
+  {
+    "case_id": "CONF-OK-04",
+    "alloy_id": "BAg-8",
+    "context": {"vacuum_brazing": true, "rohs_required": true, "aviation_spec": true, "base_metal": "titanium", "joint_gap_mm": 0.04},
+    "expected_outcome": "ALLOW",
+    "expected_primary_rule": "ALLOW_VACUUM_EUTECTIC",
+    "min_conflict_count": 0
+  }
+]

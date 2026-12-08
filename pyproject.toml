@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "braze-alloy-query"
+version = "0.1.0"
+description = "Aerospace vacuum brazing silver-copper filler alloy query rewrite, cadmium-ban arbitration, and liquidus lexicon canary service"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+braze-alloy-query = "braze_alloy_query.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,32 @@
+[
+  {
+    "query_id": "BENCH-01",
+    "bucket": "eutectic_silver",
+    "predicted_ids": ["BAg-8", "BAg-8a", "AgCuTi-3"],
+    "relevant_ids": ["BAg-8"]
+  },
+  {
+    "query_id": "BENCH-02",
+    "bucket": "copper_phosphorus",
+    "predicted_ids": ["BCuP-3", "BCuP-5", "BCuP-2"],
+    "relevant_ids": ["BCuP-5"]
+  },
+  {
+    "query_id": "BENCH-03",
+    "bucket": "empty_rel_edge",
+    "predicted_ids": ["BAg-18", "BAg-13a"],
+    "relevant_ids": []
+  },
+  {
+    "query_id": "BENCH-04",
+    "bucket": "empty_pred_edge",
+    "predicted_ids": [],
+    "relevant_ids": ["AgCuTi-3"]
+  },
+  {
+    "query_id": "BENCH-05",
+    "bucket": "all_neg_bucket",
+    "predicted_ids": ["BAg-1", "BAg-7", "BCuP-2"],
+    "relevant_ids": ["BAg-8"]
+  }
+]

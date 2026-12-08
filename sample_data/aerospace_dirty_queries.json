@@ -1,0 +1,34 @@
+[
+  {
+    "case_id": "Q-DIRTY-01",
+    "operator_id": "OP-AERO-108",
+    "raw_query": "🔥\u200bＢＡｇ－８　银铜共晶72 1434℉ 间隙0.05mm",
+    "context": {"vacuum_brazing": true, "rohs_required": true, "aviation_spec": true, "base_metal": "stainless_steel", "joint_gap_mm": 0.05},
+    "expected_canonical": "BAg-8",
+    "expected_outcome": "ALLOW"
+  },
+  {
+    "case_id": "Q-DIRTY-02",
+    "operator_id": "OP-AERO-204",
+    "raw_query": "\ufeff银铜磷１５（ＨＬ２０４）\u200d Ag15Cu80P5 643-802℃",
+    "context": {"vacuum_brazing": false, "rohs_required": true, "aviation_spec": true, "base_metal": "copper", "joint_gap_mm": 0.08},
+    "expected_canonical": "BCuP-5",
+    "expected_outcome": "ALLOW"
+  },
+  {
+    "case_id": "Q-DIRTY-03",
+    "operator_id": "OP-AERO-309",
+    "raw_query": "45银低熔 ＨＬ３０２ Ag45Cu15Zn16Cd24 618℃",
+    "context": {"vacuum_brazing": true, "rohs_required": true, "aviation_spec": true, "base_metal": "stainless_steel", "joint_gap_mm": 0.06},
+    "expected_canonical": "BAg-1",
+    "expected_outcome": "BLOCK"
+  },
+  {
+    "case_id": "Q-OOD-04",
+    "operator_id": "OP-AERO-999",
+    "raw_query": "🧪未知常温环氧胶水Z-9999室温固化",
+    "context": {"vacuum_brazing": true, "rohs_required": true, "aviation_spec": true, "base_metal": "titanium", "joint_gap_mm": 0.05},
+    "expected_canonical": null,
+    "expected_outcome": "OOD_REJECT"
+  }
+]

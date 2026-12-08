@@ -1,0 +1,69 @@
+{
+  "policy_version": "aero-rohs-2026.1",
+  "rules": [
+    {
+      "rule_id": "HARD_BLOCK_ROHS_CADMIUM",
+      "priority": 100,
+      "outcome": "BLOCK",
+      "reason_code": "ROHS_CADMIUM_EXCEEDED",
+      "description": "RoHS directive and aerospace assembly ban cadmium > 0.01 wt%.",
+      "condition": {"field": "cd_pct", "op": "gt", "value": 0.01, "requires_flag": "rohs_required"}
+    },
+    {
+      "rule_id": "HARD_BLOCK_AVIATION_CADMIUM",
+      "priority": 95,
+      "outcome": "BLOCK",
+      "reason_code": "AVIATION_CADMIUM_ZERO_TOLERANCE",
+      "description": "Aviation heat-treatment process strictly prohibits any cadmium addition.",
+      "condition": {"field": "cd_pct", "op": "gt", "value": 0.0, "requires_flag": "aviation_spec"}
+    },
+    {
+      "rule_id": "HARD_BLOCK_VACUUM_ZINC",
+      "priority": 90,
+      "outcome": "BLOCK",
+      "reason_code": "VACUUM_ZINC_VOLATILIZATION_RISK",
+      "description": "Zinc > 1.0 wt% volatilizes in vacuum furnace and contaminates chamber/joint.",
+      "condition": {"field": "zn_pct", "op": "gt", "value": 1.0, "requires_flag": "vacuum_brazing"}
+    },
+    {
+      "rule_id": "HARD_BLOCK_PHOSPHIDE_FERROUS",
+      "priority": 80,
+      "outcome": "BLOCK",
+      "reason_code": "BRITTLE_PHOSPHIDE_INTERFACE",
+      "description": "Phosphorus > 0.5 wt% forms brittle Fe3P/Ni3P phases on steel/nickel/titanium base metals.",
+      "condition": {"field": "p_pct", "op": "gt", "value": 0.5, "forbidden_base_metals": ["stainless_steel", "nickel_superalloy", "titanium"]}
+    },
+    {
+      "rule_id": "CONDITIONAL_CLEARANCE_OUT_OF_RANGE",
+      "priority": 60,
+      "outcome": "CONDITIONAL",
+      "reason_code": "CLEARANCE_MISMATCH",
+      "description": "Joint clearance falls outside alloy capillary brazing window.",
+      "condition": {"field": "gap_in_range", "op": "eq", "value": false}
+    },
+    {
+      "rule_id": "ALLOW_VACUUM_EUTECTIC",
+      "priority": 40,
+      "outcome": "ALLOW",
+      "reason_code": "VACUUM_QUALIFIED_FILLER",
+      "description": "Cadmium-free, low-vapor-pressure Ag-Cu(-Li/-Ti/-Sn/-Ni) qualified for vacuum brazing.",
+      "condition": {"field": "vacuum_qualified", "op": "eq", "value": true}
+    },
+    {
+      "rule_id": "ALLOW_COPPER_SELF_FLUX",
+      "priority": 25,
+      "outcome": "ALLOW",
+      "reason_code": "COPPER_PHOSPHORUS_QUALIFIED",
+      "description": "Ag-Cu-P filler qualified for non-vacuum copper-to-copper brazing.",
+      "condition": {"field": "copper_p_qualified", "op": "eq", "value": true}
+    },
+    {
+      "rule_id": "LEGACY_LOW_MELTING_ALLOW",
+      "priority": 10,
+      "outcome": "ALLOW",
+      "reason_code": "LEGACY_LOW_TEMP_HINT",
+      "description": "Legacy low-melting brazing reference (always overridden by RoHS/aviation/vacuum blocks).",
+      "condition": {"field": "liquidus_c", "op": "le", "value": 660.0}
+    }
+  ]
+}
